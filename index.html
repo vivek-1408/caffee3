@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fruit Pro | Artisan Cafe & Juice Bar</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f8f5f0;
+  --surface:#ffffff;
+  --ink:#1f1a17;
+  --muted:#6e655f;
+  --espresso:#2c1e16;
+  --terracotta:#c85a32;
+  --gold:#b8860b;
+  --sage:#2d6a4f;
+  --border:#e6dfd5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Inter',sans-serif;
+  line-height:1.55;
+}
+h1,h2,h3,.brand{font-family:'Cormorant Garamond',serif;letter-spacing:-0.01em}
+
+/* Top Header */
+header{
+  position:sticky;top:0;z-index:20;
+  background:rgba(248,245,240,0.95);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+  padding:16px 6%;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.brand{font-size:1.75rem;font-weight:700;color:var(--espresso);display:flex;align-items:center;gap:8px}
+.brand span{color:var(--terracotta)}
+.nav-actions{display:flex;gap:12px;align-items:center}
+
+/* Buttons */
+.btn,button{
+  font:600 .9rem 'Inter',sans-serif;
+  border:none;border-radius:8px;
+  padding:10px 18px;
+  background:var(--espresso);
+  color:#fff;cursor:pointer;text-decoration:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+}
+.btn:hover,button:hover{background:var(--terracotta)}
+.btn-outline{background:transparent;color:var(--espresso);border:1px solid var(--border)}
+.btn-outline:hover{background:var(--espresso);color:#fff}
+
+/* Editorial Hero Banner */
+.hero{
+  max-width:1240px;margin:28px auto 0;padding:0 6%;
+}
+.hero-box{
+  background:var(--espresso);
+  color:#f8f5f0;
+  border-radius:18px;
+  padding:54px 6%;
+  display:grid;grid-template-columns:1.2fr 0.8fr;gap:36px;align-items:center;
+}
+.eyebrow{
+  display:inline-block;
+  font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:#e0a96d;margin-bottom:12px;
+}
+.hero-box h1{font-size:clamp(2.4rem,4.5vw,3.8rem);line-height:1.08;margin-bottom:16px;color:#fff}
+.hero-box p{color:#d5ccc3;font-size:1rem;max-width:520px;margin-bottom:26px}
+.hero-img{
+  width:100%;height:290px;object-fit:cover;border-radius:12px;
+  border:1px solid rgba(255,255,255,0.12);
+}
+
+/* Menu Section */
+.container{max-width:1240px;margin:0 auto;padding:48px 6% 90px}
+.section-head{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  flex-wrap:wrap;gap:16px;margin-bottom:24px;
+  border-bottom:1px solid var(--border);padding-bottom:16px;
+}
+.section-head h2{font-size:2.3rem;color:var(--espresso)}
+.search-box{
+  padding:10px 14px;border:1px solid var(--border);border-radius:8px;
+  background:#fff;font:inherit;width:min(280px,100%);
+}
+
+/* Category Tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.tabs button{
+  background:#fff;color:var(--muted);border:1px solid var(--border);
+  padding:8px 16px;border-radius:6px;font-weight:500;
+}
+.tabs button.on{
+  background:var(--terracotta);color:#fff;border-color:var(--terracotta);
+}
+
+/* Product Grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:22px}
+.card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:12px;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.thumb{
+  height:185px;background:#efeae1;position:relative;
+  display:grid;place-items:center;font-size:3rem;
+}
+.thumb img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+}
+.cat-tag{
+  position:absolute;top:10px;left:10px;z-index:2;
+  background:rgba(31,26,23,0.82);color:#fff;
+  font-size:.7rem;font-weight:600;padding:4px 9px;border-radius:4px;
+  letter-spacing:.04em;text-transform:uppercase;
+}
+.card-body{padding:16px;display:flex;flex-direction:column;gap:12px;flex:1;justify-content:space-between}
+.card-body h3{font-size:1.35rem;color:var(--espresso);line-height:1.2}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}
+.btn-row button{
+  flex:1;padding:9px 12px;font-size:.84rem;
+  background:#f4efe6;color:var(--espresso);border:1px solid var(--border);
+}
+.btn-row button:hover{background:var(--espresso);color:#fff;border-color:var(--espresso)}
+
+/* Toast Notification */
+#toast{
+  position:fixed;bottom:84px;right:24px;z-index:50;
+  background:var(--sage);color:#fff;padding:10px 18px;border-radius:8px;
+  font-size:.88rem;font-weight:600;display:none;
+  box-shadow:0 8px 20px rgba(0,0,0,0.18);
+}
+
+/* Floating Cart Button */
+#fab{
+  position:fixed;right:24px;bottom:24px;z-index:25;
+  background:var(--terracotta);color:#fff;
+  padding:14px 22px;border-radius:50px;font-size:.95rem;
+  box-shadow:0 10px 25px rgba(44,30,22,0.25);
+}
+#fab:hover{background:var(--espresso)}
+
+/* Cart Drawer */
+#cart{
+  position:fixed;top:0;right:0;height:100%;width:min(410px,100%);
+  background:#fff;border-left:1px solid var(--border);
+  z-index:35;padding:24px;overflow-y:auto;display:none;
+  box-shadow:-12px 0 35px rgba(0,0,0,0.12);
+}
+#cart.open{display:block}
+.line{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 0;border-bottom:1px solid var(--border);gap:10px;
+}
+.qty-box{display:flex;align-items:center;gap:8px}
+.qty-box button{padding:4px 10px;background:#f4efe6;color:var(--espresso);border:1px solid var(--border)}
+input,textarea{
+  width:100%;padding:11px 13px;margin-top:10px;
+  border:1px solid var(--border);border-radius:8px;
+  font:inherit;background:#fcfbf9;
+}
+input:focus,textarea:focus{outline:none;border-color:var(--terracotta);background:#fff}
+
+/* =========================================================
+   INSTANT PRINTABLE BILL / INVOICE MODAL
+   ========================================================= */
+#billModal{
+  position:fixed;inset:0;background:rgba(31,26,23,0.75);
+  z-index:60;display:none;place-items:center;padding:16px;overflow-y:auto;
+}
+#billModal.open{display:grid}
+.receipt-wrap{
+  background:#fff;width:min(380px,100%);border-radius:12px;
+  padding:24px;box-shadow:0 20px 50px rgba(0,0,0,0.3);
+}
+.receipt{
+  border:1px dashed #999;padding:18px;background:#fffdf9;
+  font-family:'Courier New',Courier,monospace;color:#111;font-size:.86rem;
+}
+.receipt-head{text-align:center;border-bottom:1px dashed #888;padding-bottom:10px;margin-bottom:10px}
+.receipt-head h3{font-family:'Courier New',monospace;font-size:1.25rem;font-weight:700;letter-spacing:1px}
+.receipt-meta{font-size:.78rem;line-height:1.45;margin-bottom:10px;border-bottom:1px dashed #888;padding-bottom:8px}
+.receipt-table{width:100%;border-collapse:collapse;margin-bottom:10px}
+.receipt-table th{text-align:left;border-bottom:1px dashed #888;padding:4px 0;font-size:.78rem}
+.receipt-table td{padding:5px 0;vertical-align:top}
+.receipt-table .r{text-align:right}
+.receipt-total{
+  border-top:1px dashed #888;border-bottom:1px dashed #888;
+  padding:8px 0;font-weight:700;font-size:1rem;
+  display:flex;justify-content:space-between;
+}
+.receipt-foot{text-align:center;font-size:.76rem;margin-top:10px;color:#444}
+.bill-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+
+/* Footer & Admin */
+footer{
+  background:var(--espresso);color:#e6dfd5;
+  padding:48px 6% 90px;text-align:center;
+}
+footer .brand{color:#fff;justify-content:center;margin-bottom:8px}
+.soc{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:20px 0}
+.soc a{
+  color:#fff;text-decoration:none;padding:9px 18px;
+  border:1px solid rgba(255,255,255,0.2);border-radius:6px;font-size:.88rem;
+}
+.soc a:hover{background:var(--terracotta);border-color:var(--terracotta)}
+
+.ovl{position:fixed;inset:0;display:none;z-index:55}
+.ovl.on{display:block}
+#pin{background:rgba(31,26,23,0.78);place-items:center}
+#pin.on{display:grid}
+#pin>div{background:#fff;padding:28px;border-radius:12px;width:min(330px,92%);text-align:center}
+#adm{background:var(--bg);overflow-y:auto;padding:24px 6%}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:18px 0}
+.cards div{background:#fff;border:1px solid var(--border);border-radius:10px;padding:16px}
+.cards b{display:block;font-size:1.55rem;color:var(--terracotta);margin-top:4px}
+.panel{background:#fff;border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:18px;overflow-x:auto}
+.br{margin:10px 0}.br i{display:block;height:8px;border-radius:4px;margin-top:4px;background:var(--terracotta)}
+.br span{display:flex;justify-content:space-between;gap:8px;font-size:.9rem}
+#adm table{border-collapse:collapse;width:100%;font-size:.88rem}
+#adm td,#adm th{padding:9px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+.dy{display:flex;align-items:flex-end;gap:6px;height:120px}.dy div{flex:1;min-width:16px;background:var(--sage);border-radius:4px 4px 0 0;position:relative}
+.dy small{position:absolute;bottom:-18px;left:0;font-size:.65rem;white-space:nowrap}
+#adm select,#adm input{width:auto;margin:4px 6px 4px 0;padding:9px}
+
+@media(max-width:780px){
+  .hero-box{grid-template-columns:1fr;padding:34px 6%}
+  .hero-img{height:210px}
+}
+@media print{
+  body *{visibility:hidden}
+  #billModal,#billModal .receipt,#billModal .receipt *{visibility:visible}
+  #billModal{position:absolute;inset:0;background:#fff;padding:0}
+  .receipt-wrap{box-shadow:none;width:100%;padding:0}
+  .bill-actions{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">Fruit <span>Pro</span></div>
+  <div class="nav-actions">
+    <a class="btn-outline btn" href="#admin">Admin</a>
+    <a class="btn" href="#menu">View Menu</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-box">
+    <div>
+      <span class="eyebrow">Freshly Prepared • Pure Ingredients</span>
+      <h1>Handcrafted Juices, Shakes & Cafe Snacks</h1>
+      <p>Taaze falon ke cold-pressed juices, thick shakes, kulhad chai-coffee aur crispy snacks. Apna order chunein aur turant bill generate karein.</p>
+      <a class="btn" style="background:#c85a32" href="#menu">Explore Full Menu</a>
+    </div>
+    <img class="hero-img" src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=800&q=80&auto=format&fit=crop" alt="Fresh Fruit Juices & Cafe">
+  </div>
+</section>
+
+<main class="container" id="menu">
+  <div class="section-head">
+    <div>
+      <h2>Our Menu</h2>
+      <p style="color:var(--muted);font-size:.92rem">Select size or add directly to your order</p>
+    </div>
+    <input type="search" id="search" class="search-box" placeholder="Search mango, momos, maggi...">
+  </div>
+
+  <div class="tabs" id="tabs"></div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer>
+  <div class="brand">Fruit <span>Pro</span></div>
+  <p style="font-size:.92rem;opacity:.85">Fresh Juices • Thick Shakes • Cafe Snacks</p>
+  <div class="soc">
+    <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://wa.me/918744902673" target="_blank" rel="noopener">WhatsApp: 8744902673</a>
+    <a href="tel:8744902673">Call Now</a>
+  </div>
+  <p style="font-size:.8rem;opacity:.6"><a href="#admin" style="color:#fff">🔒 Admin Sales & Records</a></p>
+</footer>
+
+<div id="toast">Added to cart ✓</div>
+<button id="fab">🛒 Cart (0) • ₹0</button>
+
+<!-- CART DRAWER -->
+<aside id="cart">
+  <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:12px">
+    <h2 style="font-size:1.7rem">Your Order</h2>
+    <button id="close" class="btn-outline" style="padding:6px 12px">✕</button>
+  </div>
+  <div id="lines" style="margin-top:10px"></div>
+  <div style="margin:18px 0;padding:12px;background:#f8f5f0;border-radius:8px;display:flex;justify-content:space-between;font-weight:700;font-size:1.1rem">
+    <span>Grand Total</span>
+    <span id="total" style="color:var(--terracotta)">₹0</span>
+  </div>
+  <input id="name" placeholder="Customer Name *">
+  <input id="phone" placeholder="10-Digit Mobile Number *" inputmode="numeric" maxlength="10">
+  <textarea id="note" rows="2" placeholder="Table No. / Address / Note (Optional)"></textarea>
+  <button id="send" style="margin-top:14px;width:100%;padding:13px;background:var(--sage)">Confirm Order & Generate Bill</button>
+  <p id="msg" style="margin-top:8px;color:#b91c1c;font-size:.85rem;font-weight:600"></p>
+</aside>
+
+<!-- INSTANT GENERATED BILL / RECEIPT MODAL -->
+<div id="billModal">
+  <div class="receipt-wrap">
+    <div class="receipt" id="receiptContent"></div>
+    <div class="bill-actions">
+      <button onclick="window.print()" style="background:var(--espresso)">🖨️ Print / Save Bill</button>
+      <button id="waBillBtn" style="background:var(--sage)">💬 Send on WhatsApp</button>
+      <button onclick="$('billModal').classList.remove('open')" class="btn-outline" style="grid-column:1/-1">Close Receipt</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN PIN & DASHBOARD -->
+<div id="pin" class="ovl">
+  <div>
+    <h3 style="font-size:1.6rem;margin-bottom:6px">Admin Login</h3>
+    <p style="font-size:.85rem;color:var(--muted)">Enter PIN to view saved sales & bills</p>
+    <input id="pi" type="password" placeholder="Enter PIN (12345)" inputmode="numeric" style="text-align:center">
+    <p id="pe" style="color:#b91c1c;min-height:20px;font-size:.85rem;margin-top:6px"></p>
+    <div style="margin-top:10px;display:flex;gap:8px;justify-content:center">
+      <button id="pg">Unlock</button>
+      <button id="px" class="btn-outline">Cancel</button>
+    </div>
+  </div>
+</div>
+<div id="adm" class="ovl"></div>
+
+<script>
+const SHOP = "918744902673";
+const $ = id => document.getElementById(id);
+
+const S="Snacks", C="Chai & Coffee", J="Juice", K="Shakes", V="Drinks";
+
+// Exact Matching Real Photo URLs for every single menu item
+const menu = [
+  // SNACKS
+  [S,"Salted Fries",[70],"🍟","https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=600&q=80&auto=format&fit=crop"],
+  [S,"Peri-peri Fries",[80],"🍟","https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=600&q=80&auto=format&fit=crop"],
+  [S,"Chilli Potato",[100],"🥔","https://images.unsplash.com/photo-1585109649139-366815a0d713?w=600&q=80&auto=format&fit=crop"],
+  [S,"Veg Roll",[80],"🌯","https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=600&q=80&auto=format&fit=crop"],
+  [S,"Spring Roll",[70],"🌯","https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=600&q=80&auto=format&fit=crop"],
+  [S,"Veg Momos (8pc)",[60],"🥟","https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=600&q=80&auto=format&fit=crop"],
+  [S,"Paneer Momos (8pc)",[80],"🥟","https://images.unsplash.com/photo-1625220194771-7ebdea0b70b9?w=600&q=80&auto=format&fit=crop"],
+  [S,"Veg Fried Momos",[70],"🥟","https://images.unsplash.com/photo-1496116218417-1a781b1c416c?w=600&q=80&auto=format&fit=crop"],
+  [S,"Paneer Fried Momos",[90],"🥟","https://images.unsplash.com/photo-1626804475297-41608ea09aeb?w=600&q=80&auto=format&fit=crop"],
+  [S,"Veg Sandwich",[55],"🥪","https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=600&q=80&auto=format&fit=crop"],
+  [S,"Paneer Sandwich",[70],"🥪","https://images.unsplash.com/photo-1553909489-cd47e0907980?w=600&q=80&auto=format&fit=crop"],
+  [S,"Corn Sandwich",[75],"🥪","https://images.unsplash.com/photo-1550507992-eb63ffee0847?w=600&q=80&auto=format&fit=crop"],
+  [S,"Veg Subway",[80],"🥖","https://images.unsplash.com/photo-1509722747041-616f39b57569?w=600&q=80&auto=format&fit=crop"],
+  [S,"Paneer Subway",[90],"🥖","https://images.unsplash.com/photo-1619096252214-ef06c45683e3?w=600&q=80&auto=format&fit=crop"],
+  [S,"Veg Burger",[60],"🍔","https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80&auto=format&fit=crop"],
+  [S,"Paneer Burger",[70],"🍔","https://images.unsplash.com/photo-1550547660-d9450f859349?w=600&q=80&auto=format&fit=crop"],
+  [S,"Bhel Puri",[60],"🥗","https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&q=80&auto=format&fit=crop"],
+  [S,"Plain Maggi",[40],"🍜","https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?w=600&q=80&auto=format&fit=crop"],
+  [S,"Veg Maggi",[50],"🍜","https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=600&q=80&auto=format&fit=crop"],
+  [S,"Butter Maggi",[60],"🍜","https://images.unsplash.com/photo-1634864572865-1cf8ff8bd23d?w=600&q=80&auto=format&fit=crop"],
+  [S,"Cheese Maggi",[80],"🍜","https://images.unsplash.com/photo-1555126634-323283e090fa?w=600&q=80&auto=format&fit=crop"],
+  [S,"Corn Salad",[60],"🥗","https://images.unsplash.com/photo-1551248429-40975aa4de74?w=600&q=80&auto=format&fit=crop"],
+  [S,"Fruit Salad",[70],"🥗","https://images.unsplash.com/photo-1564093497595-593b96d80180?w=600&q=80&auto=format&fit=crop"],
+  [S,"Vegetable Salad",[70],"🥗","https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=80&auto=format&fit=crop"],
+
+  // CHAI & COFFEE
+  [C,"Tea",[20],"🍵","https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=600&q=80&auto=format&fit=crop"],
+  [C,"Hot Coffee",[30],"☕","https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=80&auto=format&fit=crop"],
+  [C,"Black Coffee",[25],"☕","https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80&auto=format&fit=crop"],
+
+  // JUICES
+  [J,"Mosami Juice",[60,80],"🍊","https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=600&q=80&auto=format&fit=crop"],
+  [J,"Pineapple Juice",[60,80],"🍍","https://images.unsplash.com/photo-1589820296156-2454bb8a6ad1?w=600&q=80&auto=format&fit=crop"],
+  [J,"Mix Fruit Juice",[60,80],"🍹","https://images.unsplash.com/photo-1613478223719-2ab802602423?w=600&q=80&auto=format&fit=crop"],
+  [J,"Watermelon Juice",[50,70],"🍉","https://images.unsplash.com/photo-1589733955941-5eeaf752f6dd?w=600&q=80&auto=format&fit=crop"],
+  [J,"Cucumber Juice",[50,70],"🥒","https://images.unsplash.com/photo-1610970881699-44a587cabec6?w=600&q=80&auto=format&fit=crop"],
+  [J,"Vegetable Juice",[60,80],"🥕","https://images.unsplash.com/photo-1622597467836-f3285f2131b8?w=600&q=80&auto=format&fit=crop"],
+
+  // SHAKES
+  [K,"Banana Shake",[60,80],"🍌","https://images.unsplash.com/photo-1553530666-ba11a7da3888?w=600&q=80&auto=format&fit=crop"],
+  [K,"Mango Shake",[60,80],"🥭","https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?w=600&q=80&auto=format&fit=crop"],
+  [K,"Papaya Shake",[60,80],"🥤","https://images.unsplash.com/photo-1628557044797-f21a177c37ec?w=600&q=80&auto=format&fit=crop"],
+  [K,"Strawberry Shake",[60,80],"🍓","https://images.unsplash.com/photo-1579954115545-a95591f28bfc?w=600&q=80&auto=format&fit=crop"],
+  [K,"Litchi Shake",[60,80],"🥤","https://images.unsplash.com/photo-1544145945-f90425340c7e?w=600&q=80&auto=format&fit=crop"],
+  [K,"Blackcurrent Shake",[60,80],"🫐","https://images.unsplash.com/photo-1553177595-4de2bb0842b9?w=600&q=80&auto=format&fit=crop"],
+  [K,"Badam Shake",[60,80],"🥜","https://images.unsplash.com/photo-1577805947697-89e18249d767?w=600&q=80&auto=format&fit=crop"],
+  [K,"Chocolate Shake",[60,80],"🍫","https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=600&q=80&auto=format&fit=crop"],
+  [K,"Oreo Shake",[60,80],"🍪","https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600&q=80&auto=format&fit=crop"],
+  [K,"Kit-kat Shake",[60,80],"🍫","https://images.unsplash.com/photo-1624781740834-fbfbf5fd221a?w=600&q=80&auto=format&fit=crop"],
+  [K,"Butterscotch Shake",[60,80],"🥤","https://images.unsplash.com/photo-1541658016709-82535e94bc69?w=600&q=80&auto=format&fit=crop"],
+  [K,"Cold Coffee",[60,80],"🧋","https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=80&auto=format&fit=crop"],
+  [K,"Vanilla Cold Coffee",[80,100],"🧋","https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=600&q=80&auto=format&fit=crop"],
+  [K,"Caramel Cold Coffee",[80,100],"🧋","https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?w=600&q=80&auto=format&fit=crop"],
+  [K,"Ice Cream (1 scoop)",[40],"🍨","https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=600&q=80&auto=format&fit=crop"],
+
+  // DRINKS
+  [V,"Lime Soda",[50,70],"🍋","https://images.unsplash.com/photo-1523371054106-bbf80586c38c?w=600&q=80&auto=format&fit=crop"],
+  [V,"Shikanji",[40,60],"🍋","https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=600&q=80&auto=format&fit=crop"],
+  [V,"Lemon Ice Tea",[50,70],"🧊","https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600&q=80&auto=format&fit=crop"],
+  [V,"Sweet Lassi",[50,70],"🥛","https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=600&q=80&auto=format&fit=crop"],
+  [V,"Salted Lassi",[50,70],"🥛","https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=600&q=80&auto=format&fit=crop"]
+];
+
+const cart = {};
+let activeCat = "All";
+const pr = k => menu[k.split("-")[0]][2][k.split("-")[1]];
+
+function renderMenu(){
+  const q = $("search").value.trim().toLowerCase();
+  [...$("tabs").children].forEach(b => b.classList.toggle("on", b.textContent === activeCat));
+  $("grid").innerHTML = menu.map((m, i) => {
+    if(activeCat !== "All" && m[0] !== activeCat) return "";
+    if(q && !m[1].toLowerCase().includes(q) && !m[0].toLowerCase().includes(q)) return "";
+    return `
+      <div class="card">
+        <div class="thumb">
+          <span class="cat-tag">${m[0]}</span>
+          ${m[3]}
+          <img loading="lazy" src="${m[4]}" alt="${m[1]}" onerror="this.remove()">
+        </div>
+        <div class="card-body">
+          <h3>${m[1]}</h3>
+          <div class="btn-row">
+            ${m[2].map((p, s) => `<button onclick="addItem(${i},${s})">${m[2].length > 1 ? "ML"[s] + " • " : "+ Add • "}₹${p}</button>`).join("")}
+          </div>
+        </div>
+      </div>`;
+  }).join("") || `<p style="color:var(--muted)">No items matched "${q}".</p>`;
+}
+
+["All", S, C, J, K, V].forEach(c => {
+  const b = document.createElement("button");
+  b.textContent = c;
+  b.onclick = () => { activeCat = c; renderMenu(); };
+  $("tabs").appendChild(b);
+});
+$("search").oninput = renderMenu;
+
+// Simple Direct Cart Addition (No Animation)
+let toastTimer;
+function addItem(i, s){
+  const k = i + "-" + s;
+  cart[k] = (cart[k] || 0) + 1;
+  draw();
+  const t = $("toast");
+  t.textContent = `${label(k)} added to cart ✓`;
+  t.style.display = "block";
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.style.display = "none", 1600);
+}
+
+function add(k, d){
+  cart[k] = (cart[k] || 0) + d;
+  if(cart[k] < 1) delete cart[k];
+  draw();
+}
+
+const label = k => {
+  const m = menu[k.split("-")[0]];
+  return m[1] + (m[2].length > 1 ? " (" + "ML"[k.split("-")[1]] + ")" : "");
+};
+const total = () => Object.entries(cart).reduce((s, [k, q]) => s + pr(k) * q, 0);
+
+function draw(){
+  $("lines").innerHTML = Object.entries(cart).map(([k, q]) => `
+    <div class="line">
+      <div>
+        <div style="font-weight:600">${label(k)}</div>
+        <div style="font-size:.84rem;color:var(--muted)">₹${pr(k)} × ${q} = <b style="color:var(--ink)">₹${pr(k)*q}</b></div>
+      </div>
+      <div class="qty-box">
+        <button onclick="add('${k}',-1)">−</button>
+        <b>${q}</b>
+        <button onclick="add('${k}',1)">+</button>
+      </div>
+    </div>`).join("") || `<p style="color:var(--muted);padding:20px 0">Your cart is empty. Add items from the menu.</p>`;
+
+  const count = Object.values(cart).reduce((a, b) => a + b, 0);
+  const sum = total();
+  $("total").textContent = "₹" + sum;
+  $("fab").textContent = `🛒 Cart (${count}) • ₹${sum}`;
+}
+
+$("fab").onclick = () => $("cart").classList.add("open");
+$("close").onclick = () => $("cart").classList.remove("open");
+
+// =========================================================
+// ORDER CONFIRMATION -> SAVE IN ADMIN DB -> GENERATE BILL
+// =========================================================
+const DB = {
+  get(){ try{ return JSON.parse(localStorage.getItem("fp_orders")) || [] }catch(e){ return [] } },
+  set(a){ try{ localStorage.setItem("fp_orders", JSON.stringify(a)) }catch(e){} }
+};
+const lineObj = (k, q) => {
+  const m = menu[k.split("-")[0]];
+  return { n: m[1], c: m[0], z: m[2].length > 1 ? "ML"[k.split("-")[1]] : "", q, p: pr(k) };
+};
+
+function renderBill(order){
+  const dt = new Date(order.t).toLocaleString("en-IN", { day:"2-digit", month:"short", year:"numeric", hour:"2-digit", minute:"2-digit" });
+  const rows = order.items.map(i => `
+    <tr>
+      <td>${i.n}${i.z ? " ("+i.z+")" : ""}</td>
+      <td class="r">${i.q}</td>
+      <td class="r">₹${i.p * i.q}</td>
+    </tr>`).join("");
+
+  $("receiptContent").innerHTML = `
+    <div class="receipt-head">
+      <h3>FRUIT PRO CAFE</h3>
+      <div>Fresh Juices • Shakes • Snacks</div>
+      <div style="font-size:.75rem;margin-top:2px">Ph: +91 8744902673</div>
+    </div>
+    <div class="receipt-meta">
+      <div><b>Bill No:</b> #${order.billId}</div>
+      <div><b>Date:</b> ${dt}</div>
+      <div><b>Customer:</b> ${order.name}</div>
+      ${order.phone ? `<div><b>Mobile:</b> ${order.phone}</div>` : ""}
+      ${order.note ? `<div><b>Note:</b> ${order.note}</div>` : ""}
+    </div>
+    <table class="receipt-table">
+      <thead><tr><th>Item</th><th class="r">Qty</th><th class="r">Amt</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    <div class="receipt-total">
+      <span>TOTAL PAYABLE</span>
+      <span>₹${order.total}</span>
+    </div>
+    <div class="receipt-foot">
+      <div>Thank you for ordering with Fruit Pro!</div>
+      <div>Have a healthy & tasty day 🌿</div>
+    </div>`;
+
+  const waLines = order.items.map(i => `${i.q} x ${i.n}${i.z ? " ("+i.z+")" : ""} = ₹${i.p * i.q}`).join("\n");
+  const waText = `*FRUIT PRO BILL #${order.billId}*\nDate: ${dt}\n----------------\n${waLines}\n----------------\n*Grand Total: ₹${order.total}*\nCustomer: ${order.name}\nMobile: ${order.phone || "-"}\n${order.note ? "Note: " + order.note : ""}`;
+  $("waBillBtn").onclick = () => window.open(`https://wa.me/${SHOP}?text=${encodeURIComponent(waText)}`, "_blank");
+  $("billModal").classList.add("open");
+}
+
+$("send").onclick = () => {
+  const n = $("name").value.trim();
+  const p = $("phone").value.trim();
+  const note = $("note").value.trim();
+  const sum = total();
+
+  const err = !sum ? "Please add at least one item to your cart."
+            : !n ? "Please enter your name."
+            : !/^\d{10}$/.test(p) ? "Please enter a valid 10-digit mobile number."
+            : "";
+  $("msg").textContent = err;
+  if(err) return;
+
+  const billId = "FP" + String(Date.now()).slice(-6);
+  const orderRecord = {
+    billId,
+    t: Date.now(),
+    name: n,
+    phone: p,
+    note,
+    total: sum,
+    items: Object.entries(cart).map(([k, q]) => lineObj(k, q))
+  };
+
+  // 1. Save immediately in Admin Dashboard Records
+  const allOrders = DB.get();
+  allOrders.push(orderRecord);
+  DB.set(allOrders);
+
+  // 2. Clear cart & close drawer
+  Object.keys(cart).forEach(k => delete cart[k]);
+  draw();
+  $("cart").classList.remove("open");
+
+  // 3. Show Generated Bill Receipt immediately
+  renderBill(orderRecord);
+};
+
+// =========================================================
+// ADMIN ANALYTICS & BILL HISTORY (PIN: 12345)
+// =========================================================
+const PIN = "12345";
+const COST = {"Snacks":.45, "Chai & Coffee":.3, "Juice":.5, "Shakes":.5, "Drinks":.4};
+let rg = "Aaj";
+const D1 = 864e5, fm = n => "₹" + Math.round(n).toLocaleString("en-IN");
+const d0 = () => { const d = new Date(); d.setHours(0,0,0,0); return d.getTime(); };
+const inR = t => rg==="Aaj" ? t>=d0() : rg==="Hafta" ? t>=d0()-6*D1 : rg==="Mahina" ? t>=d0()-29*D1 : true;
+
+function viewSavedBill(idx){
+  const os = DB.get().filter(o => inR(o.t)).sort((a,b) => b.t - a.t);
+  const o = os[idx];
+  if(!o) return;
+  const sum = o.total || o.items.reduce((s,i)=>s+i.p*i.q,0);
+  renderBill({
+    billId: o.billId || String(o.t).slice(-6),
+    t: o.t, name: o.name, phone: o.phone, note: o.note || "", total: sum, items: o.items
+  });
+}
+
+function adm(){
+  const os = DB.get().filter(o => inR(o.t)).sort((a,b) => b.t - a.t);
+  let tot = 0, pro = 0, it = {}, ct = {}, dy = {};
+  os.forEach(o => {
+    let ot = 0;
+    o.items.forEach(i => {
+      const v = i.p * i.q; ot += v;
+      pro += v * (1 - (COST[i.c] || .45));
+      const x = it[i.n] = it[i.n] || {v:0, q:0};
+      x.v += v; x.q += i.q;
+      ct[i.c] = (ct[i.c] || 0) + v;
+    });
+    o.v = ot; tot += ot;
+    const k = new Date(o.t).toLocaleDateString("en-IN", {day:"numeric", month:"short"});
+    dy[k] = (dy[k] || 0) + ot;
+  });
+
+  const bars = Object.entries(it).sort((a,b) => b[1].v - a[1].v)
+    .map(([n, x]) => `<div class="br"><span><b>${n}</b><span>${fm(x.v)} • ${x.q} pcs</span></span><i style="width:${x.v/tot*100}%"></i></div>`)
+    .join("") || "<p style='color:var(--muted)'>No sales recorded in this period.</p>";
+
+  const dk = Object.entries(dy).reverse(), mx = Math.max(1, ...dk.map(x => x[1]));
+  const opts = menu.flatMap((m, i) => m[2].map((p, s) => `<option value="${i}-${s}">${m[1]}${m[2].length>1?" "+"ML"[s]:""} ₹${p}</option>`)).join("");
+
+  $("adm").innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+      <h2>Fruit Pro — Admin & Billing Records</h2>
+      <button onclick="$('adm').classList.remove('on')">Logout</button>
+    </div>
+    <div class="tabs">${["Aaj","Hafta","Mahina","Sab"].map(r => `<button class="${r===rg?"on":""}" onclick="rg='${r}';adm()">${r}</button>`).join("")}</div>
+    <div class="cards">
+      <div>Total Revenue<b>${fm(tot)}</b></div>
+      <div>Est. Profit<b>${fm(pro)}</b></div>
+      <div>Total Bills<b>${os.length}</b></div>
+      <div>Avg Bill Value<b>${fm(os.length ? tot/os.length : 0)}</b></div>
+    </div>
+    <div class="panel">
+      <h3 style="margin-bottom:10px">Top Selling Items</h3>
+      ${bars}
+      <p style="margin-top:12px;font-size:.84rem;color:var(--muted)">Category Split: ${Object.entries(ct).map(([c,v])=>c+" "+fm(v)).join(" | ") || "-"}</p>
+    </div>
+    ${rg!=="Aaj" && dk.length ? `<div class="panel"><h3 style="margin-bottom:12px">Daily Sales Chart</h3><div class="dy" style="margin-bottom:22px">${dk.map(([d,v])=>`<div title="${fm(v)}" style="height:${v/mx*100}%"><small>${d}</small></div>`).join("")}</div></div>` : ""}
+    <div class="panel">
+      <h3 style="margin-bottom:10px">Customer Orders & Generated Bills</h3>
+      <table>
+        <tr><th>Bill # / Time</th><th>Customer</th><th>Items</th><th>Total</th><th>Receipt</th></tr>
+        ${os.slice(0,100).map((o, idx) => `
+          <tr>
+            <td><b>#${o.billId || String(o.t).slice(-6)}</b><br><small style="color:var(--muted)">${new Date(o.t).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}</small></td>
+            <td>${o.name}<br><small style="color:var(--muted)">${o.phone || ""}</small></td>
+            <td>${o.items.map(i => i.q + " × " + i.n + (i.z ? " ("+i.z+")" : "")).join(", ")}</td>
+            <td><b>${fm(o.v)}</b></td>
+            <td><button class="btn-outline" style="padding:5px 10px;font-size:.78rem" onclick="viewSavedBill(${idx})">🧾 View Bill</button></td>
+          </tr>`).join("") || "<tr><td colspan=5>No orders found.</td></tr>"}
+      </table>
+    </div>
+    <div class="panel">
+      <h3 style="margin-bottom:8px">Add Counter Sale (Walk-in)</h3>
+      <input id="mn" placeholder="Customer Name">
+      <select id="ms">${opts}</select>
+      <input id="mq" type="number" min="1" value="1" style="width:75px">
+      <button onclick="msale()">Save & Generate Bill</button>
+      <div style="margin-top:14px">
+        <button onclick="demo()" class="btn-outline">Load Demo Data</button>
+        <button onclick="if(confirm('Delete all saved records?')){DB.set([]);adm()}" class="btn-outline">Clear All Records</button>
+      </div>
+    </div>`;
+}
+
+function msale(){
+  const q = +$("mq").value || 1;
+  const item = lineObj($("ms").value, q);
+  const sum = item.p * item.q;
+  const order = {
+    billId: "FP" + String(Date.now()).slice(-6),
+    t: Date.now(),
+    name: $("mn").value.trim() || "Walk-in Customer",
+    phone: "",
+    note: "Counter Sale",
+    total: sum,
+    items: [item]
+  };
+  const a = DB.get(); a.push(order); DB.set(a);
+  adm();
+  renderBill(order);
+}
+
+function demo(){
+  const a = DB.get(), N = ["Rahul","Priya","Amit","Sneha","Vikas","Pooja","Karan","Neha"];
+  for(let j=0; j<35; j++){
+    const n = 1 + Math.floor(Math.random()*3);
+    const items = Array.from({length:n}, () => {
+      const i = Math.floor(Math.random()*menu.length);
+      return lineObj(i + "-" + Math.floor(Math.random()*menu[i][2].length), 1 + Math.floor(Math.random()*2));
+    });
+    a.push({
+      billId: "FP" + String(100000 + j),
+      t: Date.now() - Math.random()*29*D1,
+      name: N[j%8],
+      phone: "98" + Math.floor(1e8*Math.random()),
+      total: items.reduce((s,x)=>s+x.p*x.q,0),
+      items
+    });
+  }
+  DB.set(a); adm();
+}
+
+function chk(){
+  if(location.hash === "#admin"){
+    $("pin").classList.add("on");
+    $("pi").value = ""; $("pe").textContent = ""; $("pi").focus();
+    history.replaceState(null, "", location.pathname);
+  }
+}
+$("pg").onclick = () => {
+  if($("pi").value === PIN){
+    $("pin").classList.remove("on"); rg = "Aaj"; $("adm").classList.add("on"); adm();
+  } else $("pe").textContent = "Incorrect PIN";
+};
+$("pi").onkeydown = e => { if(e.key === "Enter") $("pg").onclick(); };
+$("px").onclick = () => $("pin").classList.remove("on");
+addEventListener("hashchange", chk); chk();
+
+renderMenu(); draw();
+</script>
+</body>
+</html>
